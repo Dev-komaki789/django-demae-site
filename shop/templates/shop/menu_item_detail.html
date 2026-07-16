@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ item.name }}{% endblock %}
+{% block description %}{{ item.name }}の商品詳細{% endblock %}
+
+{% block content %}
+<a href="{% url 'shop:restaurant_detail' item.restaurant.id %}" class="back-link">← {{ item.restaurant.name }} のメニューに戻る</a>
+
+<h1>{{ item.name }}</h1>
+
+{% if item.image %}
+<img src="{{ item.image.url }}" alt="{{ item.name }}" width="300" height="300" class="detail-image">
+{% endif %}
+
+<p class="note">{{ item.description }}</p>
+<p class="price-tag">{{ item.price }}円</p>
+
+<div class="qty-picker">
+  <span class="qty-label">個数</span>
+  <div class="qty-control">
+    <form class="js-cart-form" data-item-id="{{ item.id }}" action="{% url 'shop:cart_decrement' item.id %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <button type="submit" class="qty-btn">−</button>
+    </form>
+    <span class="qty-value" data-item-id="{{ item.id }}">{{ item.cart_quantity }}</span>
+    <form class="js-cart-form" data-item-id="{{ item.id }}" action="{% url 'shop:cart_add' item.id %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <button type="submit" class="qty-btn">＋</button>
+    </form>
+  </div>
+</div>
+
+<div class="actions">
+  <a href="{% url 'shop:cart_detail' %}" class="btn">カートを見る →</a>
+</div>
+{% endblock %}

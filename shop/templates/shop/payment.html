@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}お支払い{% endblock %}
+{% block description %}お支払い（ダミー）{% endblock %}
+
+{% block content %}
+<h1>💳 お支払い（ダミー）</h1>
+
+<p>注文番号: #{{ order.id }}</p>
+<p class="price-tag">お支払い金額: {{ order.get_total_price }}円</p>
+
+<p class="note">※これはテスト用のダミー決済です。実際の請求は発生しません。</p>
+
+<form method="post" class="form-box">
+  {% csrf_token %}
+  <p>
+    <label>カード番号
+      <input type="text" value="4242 4242 4242 4242" readonly>
+    </label>
+  </p>
+  <p>
+    <label>有効期限
+      <input type="text" value="12 / 34" readonly>
+    </label>
+  </p>
+  <p>
+    <label>セキュリティコード
+      <input type="text" value="123" readonly>
+    </label>
+  </p>
+  <button type="submit" class="btn">{{ order.get_total_price }}円を支払う</button>
+</form>
+{% endblock %}

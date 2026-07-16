@@ -1,0 +1,30 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ restaurant.name }}｜メニュー{% endblock %}
+{% block description %}{{ restaurant.name }}のメニュー一覧{% endblock %}
+
+{% block content %}
+<a href="{% url 'shop:restaurant_list' %}" class="back-link">← お店一覧に戻る</a>
+
+<h1>{{ restaurant.name }}</h1>
+<p class="note">{{ restaurant.description }}</p>
+
+<h2>メニュー</h2>
+<ul class="card-list">
+  {% for item in restaurant.menu_items.all %}
+  <li class="card">
+    <a href="{% url 'shop:menu_item_detail' item.id %}">
+      {% if item.image %}
+      <img src="{{ item.image.url }}" alt="{{ item.name }}" class="card-thumb">
+      {% endif %}
+      <div class="card-body">
+        <p class="card-title">{{ item.name }}</p>
+        <p class="card-price">{{ item.price }}円</p>
+      </div>
+    </a>
+  </li>
+  {% empty %}
+  <li>メニューがまだありません。</li>
+  {% endfor %}
+</ul>
+{% endblock %}

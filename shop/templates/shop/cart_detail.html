@@ -1,0 +1,58 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}カート｜出前サイト{% endblock %}
+{% block description %}カートの中身{% endblock %}
+
+{% block content %}
+<a href="{% url 'shop:restaurant_list' %}" class="back-link">← お店一覧に戻る</a>
+
+<h1>🛒 カート</h1>
+
+<table class="cart-table">
+  <tr>
+    <th>商品名</th>
+    <th>単価</th>
+    <th>数量</th>
+    <th>小計</th>
+    <th>操作</th>
+  </tr>
+  {% for entry in cart %}
+  <tr data-item-id="{{ entry.item.id }}">
+    <td>{{ entry.item.name }}</td>
+    <td>{{ entry.item.price }}円</td>
+    <td>
+      <div class="qty-control">
+        <form class="js-cart-form" data-item-id="{{ entry.item.id }}" action="{% url 'shop:cart_decrement' entry.item.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="qty-btn">−</button>
+        </form>
+        <span class="qty-value" data-item-id="{{ entry.item.id }}">{{ entry.quantity }}</span>
+        <form class="js-cart-form" data-item-id="{{ entry.item.id }}" action="{% url 'shop:cart_add' entry.item.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="qty-btn">＋</button>
+        </form>
+      </div>
+    </td>
+    <td class="item-total" data-item-id="{{ entry.item.id }}">{{ entry.total_price }}円</td>
+    <td>
+      <form class="js-cart-form" data-item-id="{{ entry.item.id }}" action="{% url 'shop:cart_remove' entry.item.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger">削除</button>
+      </form>
+    </td>
+  </tr>
+  {% empty %}
+  <tr class="cart-empty-row">
+    <td colspan="5">カートは空です。</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<p class="total" id="cart-total">合計: {{ cart.get_total_price }}円</p>
+
+{% if cart %}
+<div class="actions">
+  <a href="{% url 'shop:checkout' %}" class="btn">レジに進む →</a>
+</div>
+{% endif %}
+{% endblock %}

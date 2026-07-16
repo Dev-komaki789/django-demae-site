@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}ログイン{% endblock %}
+{% block description %}ログイン{% endblock %}
+
+{% block content %}
+<h1>ログイン</h1>
+
+<form method="post" class="form-box">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">ログイン</button>
+</form>
+
+<p class="note">アカウントがない方は <a href="{% url 'shop:signup' %}">会員登録</a></p>
+{% endblock %}

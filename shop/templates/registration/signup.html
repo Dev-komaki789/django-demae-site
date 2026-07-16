@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}会員登録{% endblock %}
+{% block description %}会員登録{% endblock %}
+
+{% block content %}
+<h1>会員登録</h1>
+
+<form method="post" class="form-box">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">登録する</button>
+</form>
+
+<p class="note">すでにアカウントをお持ちの方は <a href="{% url 'login' %}">ログイン</a></p>
+{% endblock %}

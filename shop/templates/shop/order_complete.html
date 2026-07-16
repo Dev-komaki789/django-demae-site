@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}ご注文完了{% endblock %}
+{% block description %}ご注文完了{% endblock %}
+
+{% block content %}
+<div class="success-box">
+  <h1>✅ ご注文ありがとうございました</h1>
+  <p>注文番号: <strong>#{{ order.id }}</strong></p>
+  <p>支払い状況: {% if order.paid %}✅ 支払い済み{% else %}未払い{% endif %}</p>
+
+  <h2>ご注文内容</h2>
+  <ul>
+    {% for item in order.items.all %}
+    <li>{{ item.menu_item.name }} × {{ item.quantity }} … {{ item.get_cost }}円</li>
+    {% endfor %}
+  </ul>
+  <p class="total">合計: {{ order.get_total_price }}円</p>
+  <p>お届け先: {{ order.address }}</p>
+</div>
+
+<div class="actions">
+  <a href="{% url 'shop:restaurant_list' %}" class="btn">お店一覧に戻る</a>
+</div>
+{% endblock %}

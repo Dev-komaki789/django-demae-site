@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+{% block title %}お店一覧｜出前サイト{% endblock %}
+{% block description %}出前サイトのお店一覧{% endblock %}
+{% block content %}
+    <h1>お店一覧</h1>
+    <ul class="card-list">
+        {% for restaurant in restaurants %}
+            <li class="card">
+                <a href="{% url 'shop:restaurant_detail' restaurant.id %}">
+                    {% if restaurant.image %}
+                        <img src="{{ restaurant.image.url }}"
+                            alt="{{ restaurant.name }}"
+                            class="card-thumb" />
+                    {% endif %}
+                    <div class="card-body">
+                        <p class="card-title">{{ restaurant.name }}</p>
+                        <p class="card-desc">{{ restaurant.description }}</p>
+                    </div>
+                </a>
+            </li>
+        {% empty %}
+            <li>お店がまだ登録されていません。</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

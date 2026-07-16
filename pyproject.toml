@@ -1,0 +1,20 @@
+[project]
+name = "django-ec-site"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0.7",
+    "pillow>=12.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "djlint>=1.40.6",
+]
+
+[tool.djlint]
+profile = "django"
+ignore = "H021,H030,H031"
+max_line_length = 120

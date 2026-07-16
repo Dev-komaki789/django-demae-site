@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="{% block description %}出前サイト{% endblock %}"
+    />
+    <meta name="keywords" content="出前, デリバリー, レストラン" />
+    <title>{% block title %}出前サイト{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="{% url 'shop:restaurant_list' %}" class="logo"
+          >🍜 出前サイト</a
+        >
+        <nav class="nav">
+          {% if user.is_authenticated %}
+          <span class="nav-user">{{ user.username }} さん</span>
+          <a href="{% url 'shop:cart_detail' %}">🛒 カート<span id="cart-count" class="cart-badge{% if not cart|length %} hidden{% endif %}">{{ cart|length }}</span></a>
+          <form action="{% url 'logout' %}" method="post" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="link-button">ログアウト</button>
+          </form>
+          {% else %}
+          <a href="{% url 'shop:cart_detail' %}">🛒 カート<span id="cart-count" class="cart-badge{% if not cart|length %} hidden{% endif %}">{{ cart|length }}</span></a>
+          <a href="{% url 'login' %}">ログイン</a>
+          <a href="{% url 'shop:signup' %}">会員登録</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+      <p>© 出前サイト（練習用）</p>
+    </footer>
+
+    <script src="{% static 'shop/cart.js' %}"></script>
+  </body>
+</html>
